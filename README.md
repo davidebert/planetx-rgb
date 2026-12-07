@@ -23,7 +23,7 @@ Takes a new measurement and gives you the red, green or blue value each time the
 
 ## Why speed matters for line following
 
-A line-following robot corrects its steering many times per second. If one step in the loop takes too long, the robot is "blind" while it waits and drifts off the line. The **`RGB [red/green/blue] value (fast)`** block is designed to take almost no time.
+A line-following robot corrects its steering many times per second. If one step in the loop takes too long, the robot is "blind" while it waits and drifts off the line. The **`RGB [red/green/blue] value (fast)`** block is designed to process the colour values quickly.
 
 
 ## Supported hardware
