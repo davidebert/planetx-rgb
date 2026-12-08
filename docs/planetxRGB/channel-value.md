@@ -39,10 +39,6 @@ basic.forever(function () {
 * **Don't use this block inside a line-following loop.** The wait makes the robot slow to react and it will drift off the line. Use [color sensor value (fast)](/reference/planetxrgb/red-fast) instead.
 * This block is good for checking colors when speed doesn't matter, for example when sorting colored objects or testing the sensor.
 
-## See also
-
-[color sensor red value (quick)](./red-fast)
-
 ```package
 planetx-rgb=github:davidebert/planetx-rgb
 ```
