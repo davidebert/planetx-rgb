@@ -155,9 +155,10 @@ namespace planetxRGB {
 
     /**
      * Quick single-color reading for time-critical loops (no waiting).
-     * Reads only the color you pick, so it is quicker than the slow block.
-     * Note: green and blue skip the slow block's red-dominant correction,
-     * so don't compare fast and slow readings against the same threshold.
+     * Reads only the color you pick, so it is quicker than the PlanetX MakeCode blocks.
+     * Note: green and blue skip the PlanetX block's red-dominant correction,
+     * so don't compare the values obtained with this block
+     * with values returned by PlanetX blocks.
      * @param channel which color channel to read
      */
     //% blockId=planetxrgb_fast_color block="RGB %channel value (fast)"
