@@ -60,7 +60,7 @@ namespace planetxRGB {
 
         // Try the newer sensor first
         for (let i = 0; i < 20; i++) {
-            i2cWriteReg(NEW_ADDR, 0x81, 0xCA)
+            i2cWriteReg(NEW_ADDR, 0x81, 0xEE)
             i2cWriteReg(NEW_ADDR, 0x80, 0x17)
             basic.pause(50)
             if (readWord(NEW_ADDR, 0xA4) != 0) {
