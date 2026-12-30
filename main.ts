@@ -202,4 +202,45 @@ namespace planetxRGB {
         return Math.round(v)
     }
     
+    let whiteLevel = 0
+    let silverLevel = 0
+    // silver must read at least this much higher than white
+    const MIN_DIFFERENCE = 200
+
+    function averageRed(): number {
+        let total = 0
+        for (let i = 0; i < 5; i++) {
+            basic.pause(200)
+            total += fastColor(RGBChannel.Red)
+        }
+        return Math.round(total / 5)
+    }
+
+    //% block="calibrate on white"
+    //% weight=90
+    export function calibrateWhite(): void {
+        whiteLevel = averageRed()
+        silverLevel = 0
+    }
+
+    //% block="calibrate on silver"
+    //% weight=89
+    export function calibrateSilver(): void {
+        silverLevel = averageRed()
+    }
+
+    //% block="silver calibration OK?"
+    //% weight=88
+    export function calibrationOK(): boolean {
+        return whiteLevel > 0 && silverLevel - whiteLevel >= MIN_DIFFERENCE
+    }
+
+    //% block="silver detected?"
+    //% weight=87
+    export function silverDetected(): boolean {
+        if (!calibrationOK()) {
+            return false
+        }
+        return fastColor(RGBChannel.Red) > (whiteLevel + silverLevel) / 2
+    }
 }
